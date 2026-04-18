@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Trade — Intelligent Stock Analytics</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+  <div class="loader-logo">NEXUS TRADE</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">N</div>
+    <span class="nav-brand-text">Nexus Trade</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="analytics.html">Analytics</a></li>
+    <li><a href="watchlist.html">Watchlist</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-theme" onclick="toggleTheme()" data-tooltip="Toggle theme"><span class="theme-icon">☀️</span></button>
+    <div class="dropdown">
+      <div class="notification-btn" onclick="this.nextElementSibling.classList.toggle('open')">
+        🔔<span class="notif-badge">3</span>
+      </div>
+      <div class="dropdown-menu" id="notif-dropdown">
+        <div style="padding:12px 14px;font-size:0.8rem;font-weight:700;color:var(--text-muted);">NOTIFICATIONS</div>
+        <div class="dropdown-item">📈 AAPL up 2.34% today</div>
+        <div class="dropdown-item">⚠️ NVDA high volatility alert</div>
+        <div class="dropdown-item">📰 Fed meeting minutes released</div>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-item" style="color:var(--accent-blue)">View all notifications</div>
+      </div>
+    </div>
+    <a href="login.html" class="btn-nav-primary">Sign In</a>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="analytics.html">Analytics</a>
+  <a href="watchlist.html">Watchlist</a>
+  <a href="news.html">News</a>
+  <a href="about.html">About</a>
+  <a href="login.html">Sign In</a>
+</div>
+
+<!-- Ticker -->
+<div class="ticker-bar" style="top:64px">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-grid-bg"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Live Market Data · Real-Time Analytics
+    </div>
+    <h1>Trade Smarter with <em>AI-Powered</em> Analytics</h1>
+    <p class="hero-desc">Professional-grade stock analytics for retail investors. Real-time data, intelligent alerts, and beautiful charts at your fingertips.</p>
+    <div class="hero-actions">
+      <a href="dashboard.html" class="btn-primary">
+        <span>Open Dashboard</span>
+        <span>→</span>
+      </a>
+      <a href="analytics.html" class="btn-secondary">
+        <span>📊</span>
+        <span>View Analytics</span>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-value" data-count="2.4" data-suffix="T+" data-prefix="$">$0T+</div>
+        <div class="hero-stat-label">Assets Tracked</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value" data-count="500" data-suffix="K+">0K+</div>
+        <div class="hero-stat-label">Active Traders</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value" data-count="10" data-suffix="K+">0K+</div>
+        <div class="hero-stat-label">Stocks Listed</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value" data-count="99.9" data-suffix="%" data-prefix="">0%</div>
+        <div class="hero-stat-label">Uptime SLA</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating mini chart -->
+  <div class="hero-chart-preview">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <div style="width:24px;height:24px;border-radius:6px;background:#3b82f6;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:white;font-weight:700">A</div>
+      <div>
+        <div style="font-size:0.75rem;font-weight:700">AAPL</div>
+        <div class="text-green" style="font-size:0.65rem;font-weight:600">▲ 1.25%</div>
+      </div>
+      <div class="mono" style="margin-left:auto;font-size:0.875rem;font-weight:600">$189.25</div>
+    </div>
+    <canvas id="hero-mini-chart" width="200" height="70"></canvas>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section style="padding: 80px 24px; background: var(--bg-secondary);">
+  <div class="section-header">
+    <div class="section-label reveal">Why Nexus Trade</div>
+    <h2 class="section-title reveal reveal-delay-1">Built for <em>Serious Traders</em></h2>
+    <p class="section-sub reveal reveal-delay-2">Every feature crafted to give you the edge in today's fast-moving markets</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon blue">📡</div>
+      <h3>Real-Time Data</h3>
+      <p>Market data updated every 100ms. Never miss a move with our ultra-low latency feeds from global exchanges.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon green">🤖</div>
+      <h3>AI Signals</h3>
+      <p>Our ML models analyze 50+ indicators to surface high-probability trading signals before they happen.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-icon purple">📈</div>
+      <h3>Advanced Charts</h3>
+      <p>TradingView-grade charts with 100+ technical indicators, custom timeframes, and drawing tools.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon amber">🔔</div>
+      <h3>Smart Alerts</h3>
+      <p>Price, volume, and pattern-based alerts delivered instantly to your devices. Customize every trigger.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon cyan">💼</div>
+      <h3>Portfolio X-Ray</h3>
+      <p>Deep portfolio analytics including factor exposure, risk attribution, and what-if scenario modeling.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-icon pink">📰</div>
+      <h3>Market Intelligence</h3>
+      <p>Curated news, SEC filings, and earnings transcripts with AI-generated summaries and sentiment scores.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Market Snapshot Section -->
+<section style="padding:80px 24px">
+  <div class="section-header">
+    <div class="section-label reveal">Market Pulse</div>
+    <h2 class="section-title reveal reveal-delay-1">Today's <em>Top Movers</em></h2>
+  </div>
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px" id="mover-cards">
+      <!-- Rendered by JS below -->
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:80px 24px;background:var(--bg-secondary);text-align:center">
+  <div class="reveal">
+    <div class="section-label">Get Started Free</div>
+    <h2 class="section-title" style="margin:12px 0 16px">Start Trading Smarter <em>Today</em></h2>
+    <p style="max-width:440px;margin:0 auto 36px;color:var(--text-secondary)">Join 500,000+ traders who've upgraded to professional-grade analytics. Free forever plan available.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="signup.html" class="btn-primary">Create Free Account →</a>
+      <a href="dashboard.html" class="btn-secondary">👀 Live Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo"><span>Nexus Trade</span></div>
+      <p class="footer-desc">Professional stock analytics platform for modern traders. Real-time data, AI signals, and beautiful charts.</p>
+      <div class="footer-social" style="margin-top:20px">
+        <div class="footer-social-btn" data-tooltip="Twitter">𝕏</div>
+        <div class="footer-social-btn" data-tooltip="LinkedIn">in</div>
+        <div class="footer-social-btn" data-tooltip="GitHub">⌨</div>
+        <div class="footer-social-btn" data-tooltip="Discord">💬</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="analytics.html">Analytics</a></li>
+        <li><a href="watchlist.html">Watchlist</a></li>
+        <li><a href="news.html">Market News</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+        <li><a href="#">Disclaimer</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Nexus Trade. All rights reserved.</span>
+    <span>Not financial advice. For educational purposes only.</span>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top">↑</button>
+
+<script src="js/script.js"></script>
+<script>
+  // Render mover cards on landing page
+  document.addEventListener('DOMContentLoaded', () => {
+    const container = document.getElementById('mover-cards');
+    if (!container) return;
+    STOCKS_DATA.slice(0,6).forEach((s, i) => {
+      const up = s.changePct >= 0;
+      const div = document.createElement('div');
+      div.className = `feature-card reveal reveal-delay-${i % 4}`;
+      div.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <div class="stock-logo" style="background:${s.color}">${s.symbol.charAt(0)}</div>
+          <div>
+            <div style="font-weight:700;font-size:0.95rem">${s.symbol}</div>
+            <div style="font-size:0.72rem;color:var(--text-muted)">${s.sector}</div>
+          </div>
+        </div>
+        <div class="mono" style="font-size:1.3rem;font-weight:700;margin-bottom:4px">$${s.price.toFixed(2)}</div>
+        <span class="pill ${up ? 'up' : 'down'}">${up ? '▲' : '▼'} ${Math.abs(s.changePct).toFixed(2)}%</span>`;
+      container.appendChild(div);
+    });
+    setTimeout(initReveal, 50);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Nexus Trade</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="loading-screen"><div class="loader-logo">NEXUS</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+<nav class="navbar">
+  <a href="index.html" class="nav-brand"><div class="nav-logo">N</div><span class="nav-brand-text">Nexus Trade</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="analytics.html">Analytics</a></li>
+    <li><a href="watchlist.html">Watchlist</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-theme" onclick="toggleTheme()"><span class="theme-icon">☀️</span></button>
+    <a href="login.html" class="btn-nav-primary">Sign In</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="ticker-bar"><div class="ticker-track" id="ticker"></div></div>
+
+<div class="page-hero">
+  <div class="section-label">Get In Touch</div>
+  <h1>We'd Love to <em>Hear</em> From You</h1>
+  <p>Questions, feedback, or partnership inquiries — we respond within 24 hours</p>
+</div>
+
+<section style="padding:80px 24px">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div>
+        <h3 style="margin-bottom:8px">Let's talk</h3>
+        <p style="font-size:0.9rem">Whether you have a question about our platform, pricing, or just want to chat about markets — our team is ready to help.</p>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-wrap">📧</div>
+        <div>
+          <div style="font-weight:600;margin-bottom:3px">Email</div>
+          <div style="font-size:0.875rem;color:var(--text-secondary)">hello@nexustrade.io</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-wrap">📍</div>
+        <div>
+          <div style="font-weight:600;margin-bottom:3px">Office</div>
+          <div style="font-size:0.875rem;color:var(--text-secondary)">535 Mission St, San Francisco, CA 94105</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-wrap">💬</div>
+        <div>
+          <div style="font-weight:600;margin-bottom:3px">Live Chat</div>
+          <div style="font-size:0.875rem;color:var(--text-secondary)">Available Mon–Fri, 9am–6pm PST</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-wrap">🕐</div>
+        <div>
+          <div style="font-weight:600;margin-bottom:3px">Response Time</div>
+          <div style="font-size:0.875rem;color:var(--text-secondary)">We reply within 24 hours, usually faster</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-card reveal reveal-delay-2">
+      <h3 style="margin-bottom:24px">Send a Message</h3>
+      <form id="contact-form">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <div class="input-group"><span class="input-icon">👤</span><input class="form-input" name="name" placeholder="John Doe" autocomplete="name"></div>
+            <div class="form-error"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <div class="input-group"><span class="input-icon">✉️</span><input class="form-input" name="email" type="email" placeholder="john@example.com" autocomplete="email"></div>
+            <div class="form-error"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <select class="form-input" name="subject">
+            <option value="">Select a topic...</option>
+            <option>General Inquiry</option>
+            <option>Technical Support</option>
+            <option>Partnership & Business</option>
+            <option>Feature Request</option>
+            <option>Bug Report</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-input" name="message" rows="5" placeholder="Tell us how we can help..." style="resize:vertical"></textarea>
+          <div class="form-error"></div>
+        </div>
+        <button type="submit" class="btn-primary btn-full">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<button id="back-to-top">↑</button>
+<script src="js/script.js"></script>
+</body>
+</html>

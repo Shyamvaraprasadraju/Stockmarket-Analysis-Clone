@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Nexus Trade</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="loading-screen"><div class="loader-logo">NEXUS</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+<nav class="navbar">
+  <a href="index.html" class="nav-brand"><div class="nav-logo">N</div><span class="nav-brand-text">Nexus Trade</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="analytics.html">Analytics</a></li>
+    <li><a href="watchlist.html">Watchlist</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-theme" onclick="toggleTheme()"><span class="theme-icon">☀️</span></button>
+    <a href="login.html" class="btn-nav-primary">Sign In</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="ticker-bar"><div class="ticker-track" id="ticker"></div></div>
+
+<div class="page-hero">
+  <div class="section-label">Our Story</div>
+  <h1>Built by <em>Traders</em>, for Traders</h1>
+  <p>We started as frustrated retail investors who wanted professional tools without the Wall Street price tag</p>
+</div>
+
+<section style="padding:80px 24px">
+  <div style="max-width:1000px;margin:0 auto">
+    <!-- Mission -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:80px">
+      <div class="reveal">
+        <div class="section-label">Our Mission</div>
+        <h2 style="font-size:2rem;margin:12px 0 16px;letter-spacing:-0.03em">Democratizing <em>Financial Intelligence</em></h2>
+        <p style="line-height:1.8;margin-bottom:16px">Wall Street has always had an unfair edge — faster data, better tools, and smarter algorithms. We built Nexus Trade to level the playing field.</p>
+        <p style="line-height:1.8">Every feature we ship is designed to help retail investors make more informed decisions, manage risk better, and ultimately grow their wealth.</p>
+        <div style="display:flex;gap:24px;margin-top:28px">
+          <div><div class="hero-stat-value" data-count="500" data-suffix="K">0K</div><div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px">Users</div></div>
+          <div><div class="hero-stat-value" data-count="2.4" data-suffix="T+" data-prefix="$">$0</div><div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px">Assets Tracked</div></div>
+          <div><div class="hero-stat-value" data-count="10" data-suffix="K+">0K+</div><div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px">Stocks</div></div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:40px;text-align:center">
+        <div style="font-size:4rem;margin-bottom:20px">🚀</div>
+        <div style="font-family:var(--font-display);font-size:1.6rem;font-weight:800;letter-spacing:-0.02em">Founded 2022</div>
+        <div style="color:var(--text-muted);margin-top:8px">San Francisco, CA</div>
+        <div style="height:1px;background:var(--border);margin:24px 0"></div>
+        <div style="display:flex;justify-content:space-around">
+          <div><div style="font-weight:700">Series A</div><div style="color:var(--text-muted);font-size:0.8rem">$12M Raised</div></div>
+          <div><div style="font-weight:700">Y Combinator</div><div style="color:var(--text-muted);font-size:0.8rem">W23 Batch</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Values -->
+    <div class="section-header">
+      <div class="section-label reveal">Our Values</div>
+      <h2 class="section-title reveal">What We <em>Stand For</em></h2>
+    </div>
+    <div class="features-grid" style="margin-bottom:80px">
+      <div class="feature-card reveal"><div class="feature-icon blue">🔍</div><h3>Transparency</h3><p>We show our data sources, update frequencies, and methodology openly. No black boxes.</p></div>
+      <div class="feature-card reveal reveal-delay-1"><div class="feature-icon green">🛡️</div><h3>Privacy First</h3><p>Your portfolio data stays on your device. We never sell your data. Period.</p></div>
+      <div class="feature-card reveal reveal-delay-2"><div class="feature-icon purple">⚡</div><h3>Speed</h3><p>Sub-100ms data updates. Because in markets, every millisecond counts.</p></div>
+    </div>
+
+    <!-- Team -->
+    <div class="section-header">
+      <div class="section-label reveal">The Team</div>
+      <h2 class="section-title reveal">World-class <em>Talent</em></h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-avatar" style="background:var(--grad-blue)">AK</div>
+        <div class="team-name">Alex Kumar</div>
+        <div class="team-role">Co-founder & CEO · Ex-Goldman Sachs</div>
+      </div>
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-avatar" style="background:var(--grad-purple)">SM</div>
+        <div class="team-name">Sarah Mitchell</div>
+        <div class="team-role">Co-founder & CTO · Ex-Google</div>
+      </div>
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-avatar" style="background:var(--grad-green)">JL</div>
+        <div class="team-name">James Lee</div>
+        <div class="team-role">Head of Product · Ex-Stripe</div>
+      </div>
+      <div class="team-card reveal reveal-delay-3">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">RP</div>
+        <div class="team-name">Riya Patel</div>
+        <div class="team-role">Lead Designer · Ex-Figma</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:60px 24px;background:var(--bg-secondary);text-align:center">
+  <div class="reveal">
+    <h2 style="letter-spacing:-0.03em;margin-bottom:16px">Ready to join our <em>mission</em>?</h2>
+    <p style="max-width:400px;margin:0 auto 28px">We're always looking for brilliant people. See our open roles.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="contact.html" class="btn-primary">View Open Roles →</a>
+      <a href="contact.html" class="btn-secondary">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<button id="back-to-top">↑</button>
+<script src="js/script.js"></script>
+</body>
+</html>

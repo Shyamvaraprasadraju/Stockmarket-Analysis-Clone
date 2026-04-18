@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics — Nexus Trade</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div id="loading-screen"><div class="loader-logo">NEXUS</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand"><div class="nav-logo">N</div><span class="nav-brand-text">Nexus Trade</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="analytics.html" class="active">Analytics</a></li>
+    <li><a href="watchlist.html">Watchlist</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-theme" onclick="toggleTheme()"><span class="theme-icon">☀️</span></button>
+    <a href="login.html" class="btn-nav-primary">Sign In</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="ticker-bar"><div class="ticker-track" id="ticker"></div></div>
+
+<div class="page-hero">
+  <div class="section-label">Data Intelligence</div>
+  <h1>Market <em>Analytics</em></h1>
+  <p>Deep-dive into performance metrics, factor analysis, and correlation data</p>
+</div>
+
+<div style="max-width:1300px;margin:0 auto;padding:32px 24px">
+
+  <!-- Top metric row -->
+  <div class="analytics-grid" style="margin-bottom:24px">
+    <div class="metric-card reveal">
+      <div class="metric-header"><span class="metric-label">S&P 500</span><span>📊</span></div>
+      <div class="metric-value mono">5,248.49</div>
+      <div class="metric-change up">▲ +0.82%</div>
+    </div>
+    <div class="metric-card reveal reveal-delay-1">
+      <div class="metric-header"><span class="metric-label">NASDAQ</span><span>💻</span></div>
+      <div class="metric-value mono">16,742.39</div>
+      <div class="metric-change up">▲ +1.14%</div>
+    </div>
+    <div class="metric-card reveal reveal-delay-2">
+      <div class="metric-header"><span class="metric-label">Dow Jones</span><span>🏛️</span></div>
+      <div class="metric-value mono">38,996.39</div>
+      <div class="metric-change down">▼ -0.12%</div>
+    </div>
+    <div class="metric-card reveal reveal-delay-3">
+      <div class="metric-header"><span class="metric-label">VIX (Fear Index)</span><span>😱</span></div>
+      <div class="metric-value mono">14.21</div>
+      <div class="metric-change up">▲ Low Volatility</div>
+    </div>
+    <div class="metric-card reveal">
+      <div class="metric-header"><span class="metric-label">10Y Treasury</span><span>📜</span></div>
+      <div class="metric-value mono">4.28%</div>
+      <div class="metric-change down">▼ -0.05%</div>
+    </div>
+    <div class="metric-card reveal reveal-delay-1">
+      <div class="metric-header"><span class="metric-label">Bitcoin</span><span>₿</span></div>
+      <div class="metric-value mono">$67,420</div>
+      <div class="metric-change up">▲ +3.41%</div>
+    </div>
+  </div>
+
+  <!-- Area chart + Donut -->
+  <div class="analytics-big" style="margin-bottom:24px">
+    <div class="chart-card reveal">
+      <div class="chart-header">
+        <div><div class="chart-title">Portfolio vs Benchmark</div><div class="chart-subtitle">12-month relative performance (%)</div></div>
+        <div class="chart-tabs">
+          <button class="chart-tab active">YTD</button>
+          <button class="chart-tab">1Y</button>
+          <button class="chart-tab">3Y</button>
+        </div>
+      </div>
+      <div style="position:relative;height:280px"><canvas id="analytics-area"></canvas></div>
+    </div>
+    <div class="chart-card reveal">
+      <div class="chart-header">
+        <div><div class="chart-title">Holdings Weight</div><div class="chart-subtitle">Top 5 positions</div></div>
+      </div>
+      <div style="position:relative;height:280px"><canvas id="analytics-donut"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Bar + Radar -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px">
+    <div class="chart-card reveal">
+      <div class="chart-header">
+        <div><div class="chart-title">Daily Returns</div><div class="chart-subtitle">Gain/Loss by ticker (%)</div></div>
+      </div>
+      <div style="position:relative;height:240px"><canvas id="analytics-bar"></canvas></div>
+    </div>
+    <div class="chart-card reveal">
+      <div class="chart-header">
+        <div><div class="chart-title">Factor Analysis</div><div class="chart-subtitle">AAPL vs NVDA — Multi-factor score</div></div>
+      </div>
+      <div style="position:relative;height:240px"><canvas id="analytics-radar"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Risk metrics table -->
+  <div class="stock-table-card reveal">
+    <div class="stock-table-header"><div style="font-weight:700">Risk Metrics by Stock</div></div>
+    <div style="overflow-x:auto">
+      <table class="stock-table">
+        <thead><tr><th>Symbol</th><th>Beta</th><th>Sharpe Ratio</th><th>Alpha</th><th>Volatility</th><th>Max Drawdown</th><th>Rating</th></tr></thead>
+        <tbody>
+          <tr><td><div class="stock-info"><div class="stock-logo" style="background:#3b82f6">A</div><div class="stock-name">AAPL</div></div></td><td class="mono">1.21</td><td class="mono text-green">1.84</td><td class="mono text-green">+0.32</td><td class="mono">22.4%</td><td class="mono text-red">-18.2%</td><td><span class="pill up">Strong Buy</span></td></tr>
+          <tr><td><div class="stock-info"><div class="stock-logo" style="background:#10b981">N</div><div class="stock-name">NVDA</div></div></td><td class="mono">1.89</td><td class="mono text-green">2.41</td><td class="mono text-green">+1.12</td><td class="mono">48.2%</td><td class="mono text-red">-32.1%</td><td><span class="pill up">Buy</span></td></tr>
+          <tr><td><div class="stock-info"><div class="stock-logo" style="background:#8b5cf6">M</div><div class="stock-name">MSFT</div></div></td><td class="mono">0.92</td><td class="mono text-green">1.92</td><td class="mono text-green">+0.45</td><td class="mono">19.8%</td><td class="mono text-red">-14.6%</td><td><span class="pill up">Strong Buy</span></td></tr>
+          <tr><td><div class="stock-info"><div class="stock-logo" style="background:#ef4444">T</div><div class="stock-name">TSLA</div></div></td><td class="mono">2.34</td><td class="mono text-red">0.72</td><td class="mono text-red">-0.18</td><td class="mono">68.4%</td><td class="mono text-red">-52.8%</td><td><span class="pill down">Hold</span></td></tr>
+          <tr><td><div class="stock-info"><div class="stock-logo" style="background:#f59e0b">A</div><div class="stock-name">AMZN</div></div></td><td class="mono">1.15</td><td class="mono text-green">1.54</td><td class="mono text-green">+0.28</td><td class="mono">30.2%</td><td class="mono text-red">-24.3%</td><td><span class="pill up">Buy</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<button id="back-to-top">↑</button>
+<script src="js/script.js"></script>
+</body>
+</html>

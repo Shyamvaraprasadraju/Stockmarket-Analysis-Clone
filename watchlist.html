@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watchlist — Nexus Trade</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div id="loading-screen"><div class="loader-logo">NEXUS</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand"><div class="nav-logo">N</div><span class="nav-brand-text">Nexus Trade</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="analytics.html">Analytics</a></li>
+    <li><a href="watchlist.html" class="active">Watchlist</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-theme" onclick="toggleTheme()"><span class="theme-icon">☀️</span></button>
+    <a href="login.html" class="btn-nav-primary">Sign In</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="ticker-bar"><div class="ticker-track" id="ticker"></div></div>
+
+<div class="page-hero">
+  <div class="section-label">Your Portfolio</div>
+  <h1>My <em>Watchlist</em></h1>
+  <p>Track your favorite stocks and monitor their performance in real-time</p>
+</div>
+
+<div style="max-width:1200px;margin:0 auto;padding:40px 24px">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+    <div>
+      <div style="font-size:1.2rem;font-weight:700">Saved Stocks</div>
+      <div style="font-size:0.85rem;color:var(--text-muted)" id="wl-count">Loading...</div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-secondary" onclick="window.location='dashboard.html'" style="padding:9px 18px;font-size:0.85rem">+ Browse Stocks</button>
+      <button class="btn-secondary" onclick="if(confirm('Clear all watchlist?')){watchlist=[];saveWatchlist();renderWatchlistPage();showToast('Watchlist cleared','info')}" style="padding:9px 18px;font-size:0.85rem;color:var(--accent-red)">🗑 Clear All</button>
+    </div>
+  </div>
+
+  <div class="watchlist-grid" id="watchlist-grid"></div>
+
+  <!-- Add stocks hint -->
+  <div style="margin-top:48px;padding:28px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+    <div style="font-size:2rem">💡</div>
+    <div>
+      <div style="font-weight:700;margin-bottom:4px">How to add stocks</div>
+      <div style="font-size:0.875rem;color:var(--text-secondary)">Go to the <a href="dashboard.html" style="color:var(--accent-blue)">Dashboard</a>, find any stock in the table, and click the ☆ star icon to add it to your watchlist. Stocks are saved locally in your browser.</div>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const count = document.getElementById('wl-count');
+    if (count) count.textContent = watchlist.length + ' stock' + (watchlist.length !== 1 ? 's' : '') + ' saved';
+  });
+</script>
+<button id="back-to-top">↑</button>
+</body>
+</html>

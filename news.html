@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market News — Nexus Trade</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="loading-screen"><div class="loader-logo">NEXUS</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand"><div class="nav-logo">N</div><span class="nav-brand-text">Nexus Trade</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="analytics.html">Analytics</a></li>
+    <li><a href="watchlist.html">Watchlist</a></li>
+    <li><a href="news.html" class="active">News</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-theme" onclick="toggleTheme()"><span class="theme-icon">☀️</span></button>
+    <a href="login.html" class="btn-nav-primary">Sign In</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="ticker-bar"><div class="ticker-track" id="ticker"></div></div>
+
+<div class="page-hero">
+  <div class="section-label">Market Intelligence</div>
+  <h1>Market <em>News</em></h1>
+  <p>Curated financial news and insights to keep you ahead of the market</p>
+</div>
+
+<div style="max-width:1200px;margin:0 auto;padding:40px 24px">
+  <!-- Filter -->
+  <div class="filter-row" style="margin-bottom:28px;justify-content:center">
+    <button class="filter-btn active">All News</button>
+    <button class="filter-btn">📈 Markets</button>
+    <button class="filter-btn">💻 Tech</button>
+    <button class="filter-btn">₿ Crypto</button>
+    <button class="filter-btn">🏦 Economy</button>
+    <button class="filter-btn">💰 Earnings</button>
+  </div>
+
+  <!-- News grid rendered by JS -->
+  <div class="news-grid" id="news-grid"></div>
+
+  <!-- Market Sentiment Widget -->
+  <div style="margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+    <div class="chart-card">
+      <div style="font-weight:700;margin-bottom:16px">Fear & Greed Index</div>
+      <div style="text-align:center">
+        <div style="font-size:3rem;margin-bottom:8px">😊</div>
+        <div class="mono" style="font-size:2rem;font-weight:800;color:var(--accent-green)">72</div>
+        <div style="color:var(--accent-green);font-weight:600;margin-top:4px">Greed</div>
+        <div class="progress-bar" style="margin-top:12px"><div class="progress-fill" data-width="72%" style="background:var(--accent-green)"></div></div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div style="font-weight:700;margin-bottom:16px">Sector Sentiment</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div><div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:4px"><span>Technology</span><span class="text-green">+84%</span></div><div class="progress-bar"><div class="progress-fill" data-width="84%" style="background:var(--accent-green)"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:4px"><span>Finance</span><span class="text-blue">+62%</span></div><div class="progress-bar"><div class="progress-fill" data-width="62%" style="background:var(--accent-blue)"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:4px"><span>Healthcare</span><span class="text-muted">+45%</span></div><div class="progress-bar"><div class="progress-fill" data-width="45%" style="background:var(--accent-cyan)"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:4px"><span>Energy</span><span class="text-red">-28%</span></div><div class="progress-bar"><div class="progress-fill" data-width="28%" style="background:var(--accent-red)"></div></div></div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div style="font-weight:700;margin-bottom:16px">Upcoming Events</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:12px"><div style="background:rgba(59,130,246,0.12);border-radius:8px;padding:8px 12px;font-size:0.75rem;text-align:center;min-width:50px"><div style="font-weight:700;color:var(--accent-blue)">Feb</div><div style="font-size:1rem;font-weight:800">28</div></div><div><div style="font-size:0.85rem;font-weight:600">NVIDIA Earnings</div><div style="font-size:0.75rem;color:var(--text-muted)">After market close</div></div></div>
+        <div style="display:flex;gap:12px"><div style="background:rgba(16,185,129,0.12);border-radius:8px;padding:8px 12px;font-size:0.75rem;text-align:center;min-width:50px"><div style="font-weight:700;color:var(--accent-green)">Mar</div><div style="font-size:1rem;font-weight:800">05</div></div><div><div style="font-size:0.85rem;font-weight:600">Fed Meeting Minutes</div><div style="font-size:0.75rem;color:var(--text-muted)">2:00 PM EST</div></div></div>
+        <div style="display:flex;gap:12px"><div style="background:rgba(245,158,11,0.12);border-radius:8px;padding:8px 12px;font-size:0.75rem;text-align:center;min-width:50px"><div style="font-weight:700;color:var(--accent-amber)">Mar</div><div style="font-size:1rem;font-weight:800">12</div></div><div><div style="font-size:0.85rem;font-weight:600">CPI Data Release</div><div style="font-size:0.75rem;color:var(--text-muted)">8:30 AM EST</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="back-to-top">↑</button>
+<script src="js/script.js"></script>
+</body>
+</html>

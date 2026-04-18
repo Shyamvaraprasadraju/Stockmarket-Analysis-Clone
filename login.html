@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — Nexus Trade</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth-page">
+  <!-- Background orbs -->
+  <div class="hero-orb hero-orb-1" style="opacity:0.15"></div>
+  <div class="hero-orb hero-orb-2" style="opacity:0.12"></div>
+
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">N</div>
+      <div class="auth-title">Welcome back</div>
+      <div class="auth-sub">Sign in to your Nexus Trade account</div>
+    </div>
+
+    <button class="btn-google" onclick="showToast('Google sign-in coming soon!','info')">
+      <span style="font-size:1.1rem">G</span> Continue with Google
+    </button>
+
+    <div class="divider"><span>or sign in with email</span></div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <div class="input-group">
+          <span class="input-icon">✉️</span>
+          <input class="form-input" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="form-error"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" style="display:flex;justify-content:space-between">
+          Password <a href="#" style="color:var(--accent-blue);font-weight:500;font-size:0.8rem" onclick="showToast('Password reset email sent!','success')">Forgot password?</a>
+        </label>
+        <div class="input-group">
+          <span class="input-icon">🔒</span>
+          <input class="form-input" name="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+          <button type="button" class="input-toggle">👁️</button>
+        </div>
+        <div class="form-error"></div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px">
+        <input type="checkbox" id="remember" style="accent-color:var(--accent-blue)">
+        <label for="remember" style="font-size:0.85rem;color:var(--text-secondary);cursor:pointer">Remember me for 30 days</label>
+      </div>
+
+      <button type="submit" class="btn-primary btn-full">Sign In →</button>
+    </form>
+
+    <div class="auth-footer">
+      Don't have an account? <a href="signup.html">Create one free</a>
+    </div>
+    <div class="auth-footer" style="margin-top:8px">
+      <a href="index.html" style="color:var(--text-muted);font-size:0.8rem">← Back to homepage</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

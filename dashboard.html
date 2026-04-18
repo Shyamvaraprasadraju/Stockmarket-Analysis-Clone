@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Nexus Trade</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+  <div class="loader-logo">NEXUS</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">N</div>
+    <span class="nav-brand-text">Nexus Trade</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+    <li><a href="analytics.html">Analytics</a></li>
+    <li><a href="watchlist.html">Watchlist</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-theme" onclick="toggleTheme()"><span class="theme-icon">☀️</span></button>
+    <div class="dropdown">
+      <div class="notification-btn">🔔<span class="notif-badge">3</span></div>
+      <div class="dropdown-menu" id="notif-dropdown">
+        <div class="dropdown-item">📈 AAPL up 2.34%</div>
+        <div class="dropdown-item">⚠️ NVDA volatility alert</div>
+        <div class="dropdown-item">💰 TSLA earnings beat</div>
+      </div>
+    </div>
+    <div class="dropdown">
+      <div class="user-avatar">JD</div>
+      <div class="dropdown-menu" id="user-dropdown">
+        <div class="dropdown-item">👤 Profile</div>
+        <div class="dropdown-item">⚙️ Settings</div>
+        <div class="dropdown-item">💳 Billing</div>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-item" onclick="window.location='login.html'">🚪 Sign Out</div>
+      </div>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- Ticker -->
+<div class="ticker-bar"><div class="ticker-track" id="ticker"></div></div>
+
+<!-- Dashboard Layout -->
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section-label">Navigation</div>
+    <a href="dashboard.html" class="sidebar-link active">
+      <span class="sidebar-icon">📊</span> Dashboard
+    </a>
+    <a href="analytics.html" class="sidebar-link">
+      <span class="sidebar-icon">📈</span> Analytics
+    </a>
+    <a href="watchlist.html" class="sidebar-link">
+      <span class="sidebar-icon">⭐</span> Watchlist
+      <span class="sidebar-badge" id="watchlist-count">0</span>
+    </a>
+    <a href="news.html" class="sidebar-link">
+      <span class="sidebar-icon">📰</span> Market News
+    </a>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section-label">Market</div>
+    <div class="sidebar-link" onclick="showToast('Screener coming soon!', 'info')">
+      <span class="sidebar-icon">🔍</span> Stock Screener
+    </div>
+    <div class="sidebar-link" onclick="showToast('Options flow coming soon!', 'info')">
+      <span class="sidebar-icon">📋</span> Options Flow
+    </div>
+    <div class="sidebar-link" onclick="showToast('Earnings calendar coming soon!', 'info')">
+      <span class="sidebar-icon">📅</span> Earnings Calendar
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section-label">Watchlist</div>
+    <div id="sidebar-watchlist"></div>
+    <div class="bottom-sidebar">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">JD</div>
+        <div>
+          <div class="sidebar-user-name">John Doe</div>
+          <div class="sidebar-user-plan">Pro Plan</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="dashboard-main">
+    <div class="dashboard-header">
+      <div>
+        <div class="dashboard-title">Market Overview</div>
+        <div class="dashboard-date" id="live-date"></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="stock-search" placeholder="Search stocks, ETFs..." autocomplete="off">
+        </div>
+        <button class="btn-primary" onclick="showToast('Alert created! 🔔', 'success')">+ Alert</button>
+      </div>
+    </div>
+
+    <!-- Metric Cards -->
+    <div class="metrics-grid" id="metric-cards"></div>
+
+    <!-- Charts Row -->
+    <div class="charts-grid">
+      <!-- Price Chart -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">AAPL — Apple Inc.</div>
+            <div class="chart-subtitle">Price History · Last 12 Months</div>
+          </div>
+          <div class="chart-tabs">
+            <button class="chart-tab" data-period="1D">1D</button>
+            <button class="chart-tab" data-period="1W">1W</button>
+            <button class="chart-tab active" data-period="1M">1M</button>
+            <button class="chart-tab" data-period="3M">3M</button>
+            <button class="chart-tab" data-period="1Y">1Y</button>
+          </div>
+        </div>
+        <div style="position:relative;height:240px">
+          <canvas id="price-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Volume Chart -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Trading Volume</div>
+            <div class="chart-subtitle">Monthly volume (Millions)</div>
+          </div>
+        </div>
+        <div style="position:relative;height:240px">
+          <canvas id="volume-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Portfolio + Watchlist -->
+    <div class="portfolio-row">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Portfolio Allocation</div>
+            <div class="chart-subtitle">By sector</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center">
+          <div style="position:relative;height:180px"><canvas id="portfolio-pie"></canvas></div>
+          <div class="portfolio-legend" id="portfolio-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div><div class="legend-label">Technology</div><div class="legend-pct">42%</div></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#8b5cf6"></div><div class="legend-label">Finance</div><div class="legend-pct">22%</div></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#10b981"></div><div class="legend-label">Healthcare</div><div class="legend-pct">15%</div></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div><div class="legend-label">E-Commerce</div><div class="legend-pct">14%</div></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#06b6d4"></div><div class="legend-label">Energy</div><div class="legend-pct">7%</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="watchlist-panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <div style="font-weight:700;font-size:1rem">My Watchlist</div>
+          <a href="watchlist.html" style="font-size:0.78rem;color:var(--accent-blue)">View all →</a>
+        </div>
+        <div id="sidebar-watchlist-panel"></div>
+      </div>
+    </div>
+
+    <!-- Stock Table -->
+    <div class="stock-table-card">
+      <div class="stock-table-header">
+        <div style="font-weight:700;font-size:1rem">All Stocks</div>
+        <div class="filter-row" style="margin:0">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="gainers">📈 Gainers</button>
+          <button class="filter-btn" data-filter="losers">📉 Losers</button>
+        </div>
+        <button class="btn-secondary" style="padding:7px 16px;font-size:0.8rem" onclick="showToast('Exported to CSV!', 'success')">⬇ Export</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="stock-table">
+          <thead>
+            <tr>
+              <th>Stock</th>
+              <th>Price</th>
+              <th>Change %</th>
+              <th>Change $</th>
+              <th>Volume</th>
+              <th>Market Cap</th>
+              <th>7D Trend</th>
+              <th>Watch</th>
+            </tr>
+          </thead>
+          <tbody id="stocks-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Stock Modal -->
+<div class="modal-overlay" id="stock-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Stock Details</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="stock-modal-body"></div>
+  </div>
+</div>
+
+<button id="back-to-top">↑</button>
+<script src="js/script.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Live date
+    const el = document.getElementById('live-date');
+    if (el) el.textContent = new Date().toLocaleDateString('en-US', {weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    // Update watchlist count badge
+    const badge = document.getElementById('watchlist-count');
+    if (badge) badge.textContent = watchlist.length;
+    // Render watchlist panel
+    const panel = document.getElementById('sidebar-watchlist-panel');
+    if (panel) {
+      if (!watchlist.length) {
+        panel.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:0.85rem">Add stocks to watchlist<br>from the table below</div>';
+      } else {
+        panel.innerHTML = watchlist.slice(0,5).map(sym => {
+          const s = STOCKS_DATA.find(x => x.symbol === sym);
+          if (!s) return '';
+          const up = s.changePct >= 0;
+          return `<div class="watchlist-item">
+            <div class="stock-logo" style="background:${s.color}">${sym.charAt(0)}</div>
+            <div class="watchlist-item-info"><div class="watchlist-symbol">${sym}</div><div class="watchlist-name">${s.name}</div></div>
+            <div><div class="watchlist-price mono">$${s.price.toFixed(2)}</div><div class="watchlist-change ${up?'text-green':'text-red'}">${up?'+':''}${s.changePct.toFixed(2)}%</div></div>
+          </div>`;
+        }).join('');
+      }
+    }
+  });
+</script>
+</body>
+</html>
